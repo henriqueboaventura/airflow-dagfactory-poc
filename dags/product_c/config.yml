@@ -24,3 +24,4 @@ product_c_estoque_dag:
         - "https://pypi.org/simple"
       python_version: "3.12"
       system_site_packages: false
+      venv_cache_path: /Users/hboavent/Projects/personal/airflow/airflow_home/venv_cache

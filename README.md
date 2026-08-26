@@ -115,6 +115,36 @@ Acesse `http://localhost:8090`.
    problema conhecido de macOS (chamar APIs do CoreFoundation logo após
    `fork()` sem `exec()` corrompe o estado dos Mach ports).
 
+## Cache de venv (evitar reinstalar a cada execução)
+
+Por padrão, `PythonVirtualenvOperator` cria a venv num diretório temporário
+(`tempfile.TemporaryDirectory`) e **apaga tudo ao final da task** — toda
+execução reinstala as dependências do zero.
+
+Setando `venv_cache_path`, a venv passa a ser persistente e reusada:
+
+```yaml
+venv_cache_path: /caminho/persistente/venv_cache
+```
+
+O Airflow calcula um hash MD5 de `requirements + index_urls + python_version +
+pip_install_options + system_site_packages` e guarda a venv em
+`venv_cache_path/venv-<hash>`. Consequências:
+
+- **seguro compartilhar o mesmo `venv_cache_path` entre DAGs diferentes** -
+  dependências diferentes geram hashes diferentes, nunca colidem; DAGs com
+  dependências *idênticas* automaticamente reusam a mesma venv
+- se qualquer input do hash mudar (ex: bump de versão), a pasta antiga é
+  destruída e recriada sozinha - nunca fica pacote desatualizado
+  silenciosamente
+- lock via `fcntl.flock` evita duas tasks concorrentes construírem a mesma
+  venv ao mesmo tempo
+- troca-se **reprodutibilidade total** (venv nova e testada do zero a cada
+  run) por **velocidade** - avalie caso a caso
+
+As três DAGs deste PoC (`product_a/b/c`) usam essa opção, todas apontando
+para `airflow_home/venv_cache`.
+
 ## Migrando para JFrog real
 
 Troque, em cada `config.yml`:

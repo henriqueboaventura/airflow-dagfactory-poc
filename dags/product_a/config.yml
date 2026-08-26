@@ -25,3 +25,7 @@ product_a_pedidos_dag:
         - "https://pypi.org/simple"          # fallback p/ dependências transitivas
       python_version: "3.9"
       system_site_packages: false
+      # venv persistente e reusada entre execuções - a pasta final é
+      # venv_cache_path/venv-<hash>, onde o hash é derivado de
+      # requirements + index_urls + python_version (ver README)
+      venv_cache_path: /Users/hboavent/Projects/personal/airflow/airflow_home/venv_cache
