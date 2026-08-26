@@ -1,0 +1,26 @@
+product_b_pagamentos_dag:
+  description: "Produto: Pagamentos - instalado via índice privado, roda em Python 3.10"
+  default_args:
+    owner: poc
+    retries: 0
+  schedule_interval: null
+  start_date: 2026-08-01
+  catchup: false
+  tags:
+    - poc
+    - produto-pagamentos
+    - py3.10
+
+  tasks:
+    run_task:
+      operator: common.operators.PackagePythonVirtualenvOperator
+      python_callable_name: _run_entrypoint
+      python_callable_file: /Users/hboavent/Projects/personal/airflow/dags/common/operators.py
+      entrypoint: "pagamentos_app:run"
+      requirements:
+        - "pagamentos_app==0.1.0"
+      index_urls:
+        - "http://localhost:9191/simple/"
+        - "https://pypi.org/simple"
+      python_version: "3.10"
+      system_site_packages: false

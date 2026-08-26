@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pedidos_app"
+version = "0.1.0"
+description = "Produto: serviço de Pedidos (publicado no índice privado / JFrog)"
+requires-python = ">=3.9"
+dependencies = [
+    "emoji==2.11.1",
+]

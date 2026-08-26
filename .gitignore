@@ -1,0 +1,11 @@
+.venv/
+airflow_home/
+__pycache__/
+*.pyc
+
+# build artifacts of the local "product" packages
+local_packages/*/build/
+local_packages/*/*.egg-info/
+local_packages/index_root/*.whl
+local_packages/pypiserver.log
+local_packages/pypiserver.pid

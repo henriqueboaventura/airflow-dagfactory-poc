@@ -1,0 +1,27 @@
+product_a_pedidos_dag:
+  description: "Produto: Pedidos - instalado via índice privado, roda em Python 3.9"
+  default_args:
+    owner: poc
+    retries: 0
+  schedule_interval: null
+  start_date: 2026-08-01
+  catchup: false
+  tags:
+    - poc
+    - produto-pedidos
+    - py3.9
+
+  tasks:
+    run_task:
+      operator: common.operators.PackagePythonVirtualenvOperator
+      # boilerplate fixo exigido pelo dag-factory p/ qualquer PythonOperator - igual em toda DAG
+      python_callable_name: _run_entrypoint
+      python_callable_file: /Users/hboavent/Projects/personal/airflow/dags/common/operators.py
+      entrypoint: "pedidos_app:run"
+      requirements:
+        - "pedidos_app==0.1.0"
+      index_urls:
+        - "http://localhost:9191/simple/"   # em prod: URL do JFrog
+        - "https://pypi.org/simple"          # fallback p/ dependências transitivas
+      python_version: "3.9"
+      system_site_packages: false
